@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Jadhav Graining Market - Grain market information, agriculture and farming updates.">
+<title>Jadhav Graining Market | Krishna Traders</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f8f3;
+  color: #263326;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* INTRO ANIMATION */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #46371d, #15150e 60%, #030403);
+  transition: opacity .7s ease, visibility .7s ease;
+}
+
+#intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  animation: entrance 1.5s ease both;
+}
+
+.intro-logo {
+  font-size: 75px;
+  filter: drop-shadow(0 0 18px #e5b44e);
+  animation: float 3s infinite ease-in-out;
+}
+
+.intro-content h1 {
+  color: #e9bd65;
+  font-size: clamp(28px, 7vw, 58px);
+  letter-spacing: 5px;
+  margin-top: 12px;
+  text-shadow: 0 0 20px #c38b2e;
+}
+
+.intro-content h2 {
+  color: #fff1d2;
+  font-size: 15px;
+  letter-spacing: 4px;
+  margin-top: 10px;
+}
+
+.gold-line {
+  height: 2px;
+  width: 0;
+  background: #e9bd65;
+  margin: 20px auto;
+  animation: expand 1.5s ease 1s forwards;
+}
+
+.intro-content p {
+  color: #fff1d2;
+  font-size: 12px;
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: show 1s ease 1.8s forwards;
+}
+
+.enter-btn {
+  margin-top: 25px;
+  padding: 12px 25px;
+  background: #e9bd65;
+  border: none;
+  border-radius: 5px;
+  color: #17150d;
+  font-weight: bold;
+  opacity: 0;
+  animation: show 1s ease 2.2s forwards;
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: scale(.8);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes expand {
+  to { width: 220px; }
+}
+
+@keyframes show {
+  to { opacity: 1; }
+}
+
+/* HEADER */
+
+header {
+  background: #174b2b;
+  color: white;
+  padding: 20px 16px;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  color: #e2f0df;
+  margin: 5px 0 12px;
+}
+
+.lang-btn {
+  background: #e8b943;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+/* NAVIGATION */
+
+nav {
+  background: white;
+  padding: 14px 12px;
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 6px #0001;
+}
+
+nav a {
+  color: #174b2b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+  padding: 45px 20px;
+  background: linear-gradient(135deg, #e7efdf, #f4f0df);
+}
+
+.hero h2 {
+  color: #174b2b;
+  font-size: clamp(25px, 5vw, 35px);
+  line-height: 1.3;
+}
+
+.hero p {
+  margin: 15px 0;
+  line-height: 1.7;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: #174b2b;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 30px 16px;
+  scroll-margin-top: 65px;
+}
+
+section h2 {
+  color: #174b2b;
+  margin-bottom: 12px;
+}
+
+section > p {
+  margin-bottom: 12px;
+}
+
+/* MARKET TABLE */
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+table {
+  width: 100%;
+  min-width: 310px;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 13px 10px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+th {
+  background: #174b2b;
+  color: white;
+}
+
+.small {
+  font-size: 12px;
+  color: #666;
+  margin-top: 12px;
+}
+
+/* FARMING CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #0001;
+  border-bottom: 3px solid #e8b943;
+}
+
+.card h3 {
+  color: #174b2b;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+/* ABOUT */
+
+#about {
+  background: #edf2e9;
+}
+
+/* CONTACT */
+
+#contact {
+  background: #e7efdf;
+  margin: 15px;
+  padding: 22px;
+  border-radius: 15px;
+}
+
+.contact-link {
+  display: block;
+  text-decoration: none;
+  color: #174b2b;
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+.contact-btn {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 9px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.whatsapp {
+  background: #168b49;
+}
+
+.call {
+  background: #174b2b;
+}
+
+/* FOOTER */
+
+footer {
+  background: #123b23;
+  color: white;
+  padding: 28px 17px;
+  line-height: 1.9;
+}
+
+footer a {
+  color: #e9bd65;
+  text-decoration: none;
+}
+
+footer p {
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  .intro-logo {
+    font-size: 60px;
+  }
+
+  .intro-content h1 {
+    letter-spacing: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="intro">
+  <canvas id="particles"></canvas>
+
+  <div class="intro-content">
+    <div class="intro-logo">🌾</div>
+    <h1>JADHAV</h1>
+    <h2>GRAINING BUSINESS</h2>
+    <div class="gold-line"></div>
+    <p>AGRICULTURE • QUALITY • TRUST</p>
+    <button class="enter-btn" onclick="closeIntro()">
+      ENTER WEBSITE
+    </button>
+  </div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+  <h1>🌾 Jadhav Graining Market</h1>
+  <p>Krishna Traders | Agriculture & Grain Information</p>
+  <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">
+    मराठी
+  </button>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a href="#home" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a>
+  <a href="#rates" data-en="Grain Rates" data-mr="धान्याचे दर">Grain Rates</a>
+  <a href="#farming" data-en="Farming" data-mr="शेती">Farming</a>
+  <a href="#about" data-en="About" data-mr="आमच्याबद्दल">About</a>
+  <a href="#contact" data-en="Contact" data-mr="संपर्क">Contact</a>
+</nav>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+  <h2 data-en="Your Agriculture Market Information Hub"
+      data-mr="तुमच्या कृषी बाजार माहितीचे केंद्र">
+    Your Agriculture Market Information Hub
+  </h2>
+
+  <p data-en="Get grain market information, farming guidance and agricultural updates in one place."
+     data-mr="धान्य बाजार माहिती, शेतीविषयक मार्गदर्शन आणि कृषी अपडेट्स एकाच ठिकाणी मिळवा.">
+    Get grain market information, farming guidance and agricultural updates in one place.
+  </p>
+
+  <a href="#rates" class="primary-btn"
+     data-en="Explore Market" data-mr="बाजार माहिती पहा">
+    Explore Market
+  </a>
+</div>
+
+<!-- MARKET RATES -->
+
+<section id="rates">
+
+  <h2 data-en="🌾 Grain Market Information"
+      data-mr="🌾 धान्य बाजार माहिती">
+    🌾 Grain Market Information
+  </h2>
+
+  <p data-en="Market prices will be updated with verified local information."
+     data-mr="बाजारभावाची माहिती तपासून अपडेट केली जाईल.">
+    Market prices will be updated with verified local information.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Commodity / शेतमाल</th>
+        <th>Market rate / बाजारभाव</th>
+      </tr>
+      <tr><td>Wheat / गहू</td><td>To be updated</td></tr>
+      <tr><td>Jowar / ज्वारी</td><td>To be updated</td></tr>
+      <tr><td>Soybean / सोयाबीन</td><td>To be updated</td></tr>
+      <tr><td>Cotton / कापूस</td><td>To be updated</td></tr>
+      <tr><td>Chana / हरभरा</td><td>To be updated</td></tr>
+    </table>
+  </div>
+
+  <p class="small">
+    Rates vary by market, quality and date. Always confirm with the relevant mandi before trading.
+  </p>
+
+</section>
+
+<!-- FARMING -->
+
+<section id="farming">
+
+  <h2 data-en="Agriculture & Farming"
+      data-mr="शेती आणि कृषी">
+    Agriculture & Farming
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>🌱 Crop Guides</h3>
+      <p>Useful crop cultivation information.</p>
+    </div>
+
+    <div class="card">
+      <h3>🚜 Farming Tips</h3>
+      <p>Practical information for farmers.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌦️ Weather Updates</h3>
+      <p>Agricultural weather information.</p>
+    </div>
+
+    <div class="card">
+      <h3>📰 Market News</h3>
+      <p>Latest agricultural market updates.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <h2 data-en="About Us" data-mr="आमच्याबद्दल">
+    About Us
+  </h2>
+
+  <p>
+    Jadhav Graining Market is an agriculture information initiative by Krishna Traders.
+  </p>
+
+  <p>
+    Proprietor: Santosh Jadhav
+  </p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <h2 data-en="Contact Krishna Traders" data-mr="कृष्णा ट्रेडर्सशी संपर्क साधा">
+    Contact Krishna Traders
+  </h2>
+
+  <p>
+    For grain market enquiries and agricultural information, contact us.
+  </p>
+
+  <p><strong>Proprietor:</strong> Santosh Jadhav</p>
+
+  <p><strong>Primary Phone:</strong></p>
+  <a class="contact-link" href="tel:+919850394642">
+    +91 98503 94642
+  </a>
+
+  <p><strong>Alternate Phone:</strong></p>
+  <a class="contact-link" href="tel:+918605595359">
+    +91 86055 95359
+  </a>
+
+  <a class="contact-btn whatsapp"
+     href="https://wa.me/919850394642"
+     target="_blank" rel="noopener">
+    Chat with us on WhatsApp
+  </a>
+
+  <a class="contact-btn call" href="tel:+919850394642">
+    Call Now
+  </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <strong>🌾 Jadhav Graining Market</strong><br>
+  Krishna Traders<br>
+  Proprietor: Santosh Jadhav
+
+  <p>
+    <a href="privacy.html">Privacy Policy</a> |
+    <a href="disclaimer.html">Disclaimer</a>
+  </p>
+
+  <p>© 2026 Jadhav Graining Market</p>
+
+</footer>
+
+<script>
+
+/* LANGUAGE SWITCH */
+
+let currentLang = "en";
+
+function toggleLanguage() {
+
+  currentLang = currentLang === "en" ? "mr" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + currentLang);
+  });
+
+  document.getElementById("langBtn").textContent =
+    currentLang === "en" ? "मराठी" : "English";
+
+  document.documentElement.lang = currentLang;
+}
+
+/* INTRO CLOSE */
+
+const intro = document.getElementById("intro");
+
+function closeIntro() {
+  intro.classList.add("hide");
+}
+
+setTimeout(closeIntro, 4500);
+
+/* LIGHTWEIGHT GRAIN PARTICLES */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let grains = [];
+let animationFrame;
+let running = true;
+
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+  canvas.width = window.innerWidth * ratio;
+  canvas.height = window.innerHeight * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+function createGrains() {
+
+  const count = window.innerWidth < 600 ? 35 : 65;
+
+  grains = [];
+
+  for (let i = 0; i < count; i++) {
+    grains.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2 + 1,
+      speed: Math.random() * 0.8 + 0.3
+    });
+  }
+}
+
+function animate() {
+
+  if (!running || intro.classList.contains("hide")) {
+    return;
+  }
+
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  grains.forEach(g => {
+
+    g.y -= g.speed;
+    g.x += Math.sin(g.y * 0.01) * 0.4;
+
+    if (g.y < 0) {
+      g.y = window.innerHeight;
+      g.x = Math.random() * window.innerWidth;
+    }
+
+    ctx.beginPath();
+    ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(235,185,90,0.7)";
+    ctx.fill();
+
+  });
+
+  animationFrame = requestAnimationFrame(animate);
+}
+
+resizeCanvas();
+createGrains();
+animate();
+
+window.addEventListener("resize", () => {
+  resizeCanvas();
+  createGrains();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    running = false;
+    cancelAnimationFrame(animationFrame);
+  } else if (!intro.classList.contains("hide")) {
+    running = true;
+    animate();
+  }
+});
+
+</script>
+
+</body>
+</html>
