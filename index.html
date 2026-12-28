@@ -135,3 +135,131 @@ style="display:block;background:#174b2b;color:white;text-align:center;padding:14
 Call Now
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9133276028565839"
      crossorigin="anonymous"></script>
+
+<div class="agri-intro" id="agriIntro">
+  <div class="grain-particles"></div>
+
+  <div class="agri-logo">
+    <div class="logo-symbol">🌾</div>
+
+    <h1>JADHAV</h1>
+    <h2>GRAINING BUSINESS</h2>
+
+    <div class="gold-line"></div>
+
+    <p>AGRICULTURE • QUALITY • TRUST</p>
+
+    <div class="products">
+      <span>WHEAT</span>
+      <span>COTTON</span>
+      <span>GRAINS</span>
+    </div>
+  </div>
+</div>
+
+.agri-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, #35552d, #101c13 75%);
+  perspective: 1000px;
+  animation: introExit 1s ease 5s forwards;
+}
+
+.agri-logo {
+  text-align: center;
+  color: #fff;
+  animation: logoEnter 2s ease forwards;
+  transform-style: preserve-3d;
+}
+
+.logo-symbol {
+  font-size: 85px;
+  filter: drop-shadow(0 12px 15px #000);
+  animation: wheatFloat 3s ease-in-out infinite;
+}
+
+.agri-logo h1 {
+  font-size: clamp(48px, 10vw, 90px);
+  letter-spacing: 12px;
+  margin: 10px 0;
+  color: #e8c77d;
+  text-shadow: 0 8px 0 #795c28,
+               0 15px 25px #000;
+}
+
+.agri-logo h2 {
+  letter-spacing: 5px;
+  font-size: 17px;
+}
+
+.gold-line {
+  width: 0;
+  height: 3px;
+  background: #e8c77d;
+  margin: 25px auto;
+  animation: lineOpen 1.5s ease 1s forwards;
+}
+
+.agri-logo p {
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.products {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.products span {
+  border: 1px solid #c7a45d;
+  padding: 9px 15px;
+  color: #e8c77d;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@keyframes logoEnter {
+  from {
+    opacity: 0;
+    transform: rotateX(35deg)
+               translateY(70px) scale(.7);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0) translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes wheatFloat {
+  50% { transform: translateY(-12px) rotateY(15deg); }
+}
+
+@keyframes lineOpen {
+  to { width: 200px; }
+}
+
+@keyframes introExit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+window.addEventListener("load", () => {
+  const intro = document.getElementById("agriIntro");
+
+  setTimeout(() => {
+    intro.remove();
+  }, 6000);
+});
