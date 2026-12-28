@@ -1,0 +1,51 @@
+
+{
+  "source": "MSAMB",
+  "last_updated": "2026-12-29",
+  "rates": [
+    {
+      "commodity": "Wheat",
+      "market": "Sample Market",
+      "district": "Jalgaon",
+      "arrivals": 0,
+      "unit": "Quintal",
+      "min_price": 0,
+      "max_price": 0,
+      "modal_price": 0,
+      "date": "2026-12-29"
+    },
+    {
+      "commodity": "Cotton",
+      "market": "Sample Market",
+      "district": "Jalgaon",
+      "arrivals": 0,
+      "unit": "Quintal",
+      "min_price": 0,
+      "max_price": 0,
+      "modal_price": 0,
+      "date": "2026-12-29"
+    },
+    {
+      "commodity": "Soybean",
+      "market": "Sample Market",
+      "district": "Jalgaon",
+      "arrivals": 0,
+      "unit": "Quintal",
+      "min_price": 0,
+      "max_price": 0,
+      "modal_price": 0,
+      "date": "2026-12-29"
+    },
+    {
+      "commodity": "Maize",
+      "market": "Sample Market",
+      "district": "Jalgaon",
+      "arrivals": 0,
+      "unit": "Quintal",
+      "min_price": 0,
+      "max_price": 0,
+      "modal_price": 0,
+      "date": "2026-12-29"
+    }
+  ]
+}
