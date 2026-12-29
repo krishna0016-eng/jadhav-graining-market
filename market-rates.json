@@ -4,4 +4,23 @@
   "status": "Awaiting official data integration",
   "markets": [],
   "message": "No verified market rates fetched yet."
+}{
+  "source": "MSAMB / AGMARKNET",
+  "last_updated": null,
+  "status": "waiting_for_official_data",
+  "markets": [],
+  "districts": [
+    "Yavatmal",
+    "Washim",
+    "Nagpur",
+    "Amravati",
+    "Akola"
+  ],
+  "commodities": [
+    "Soybean",
+    "Wheat",
+    "Cotton",
+    "Jowar",
+    "Chana"
+  ]
 }
