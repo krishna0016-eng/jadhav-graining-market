@@ -1,26 +1,7 @@
 {
   "source": "MSAMB / AGMARKNET",
-  "last_updated": "2026-12-29T05:53:52.451840+00:00",
+  "last_updated": "2026-12-29T14:40:29.935356+00:00",
   "status": "Awaiting official data integration",
   "markets": [],
   "message": "No verified market rates fetched yet."
-}{
-  "source": "MSAMB / AGMARKNET",
-  "last_updated": null,
-  "status": "waiting_for_official_data",
-  "markets": [],
-  "districts": [
-    "Yavatmal",
-    "Washim",
-    "Nagpur",
-    "Amravati",
-    "Akola"
-  ],
-  "commodities": [
-    "Soybean",
-    "Wheat",
-    "Cotton",
-    "Jowar",
-    "Chana"
-  ]
 }
